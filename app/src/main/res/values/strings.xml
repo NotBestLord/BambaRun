@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">BambaRun</string>
+    <string name="toast_msg">Bamba Baby is DEAD!</string>
+</resources>

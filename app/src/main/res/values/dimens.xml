@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="defaultMargin">8dp</dimen>
+    <dimen name="heartSize">48dp</dimen>
+    <dimen name="obstacleSize">96dp</dimen>
+    <dimen name="laneHMargin">48dp</dimen>
+    <dimen name="laneVMargin">128dp</dimen>
+    <dimen name="fabMargin">32dp</dimen>
+</resources>

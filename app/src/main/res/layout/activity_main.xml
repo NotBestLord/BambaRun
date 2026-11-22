@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".MainActivity">
+
+
+    <androidx.appcompat.widget.LinearLayoutCompat
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentTop="true"
+        android:layout_alignParentEnd="true"
+        android:layout_marginEnd="@dimen/defaultMargin"
+        android:layout_margin="@dimen/defaultMargin">
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_heart_2"
+            android:layout_width="@dimen/heartSize"
+            android:layout_height="@dimen/heartSize"
+            android:layout_alignParentEnd="true"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/defaultMargin"
+            android:layout_height="0dp" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_heart_1"
+            android:layout_width="@dimen/heartSize"
+            android:layout_height="@dimen/heartSize"
+            android:layout_alignParentEnd="true"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/defaultMargin"
+            android:layout_height="0dp" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_heart_0"
+            android:layout_width="@dimen/heartSize"
+            android:layout_height="@dimen/heartSize"
+            android:layout_alignParentEnd="true"
+            app:srcCompat="@drawable/heart" />
+
+    </androidx.appcompat.widget.LinearLayoutCompat>
+
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/main_FAB_left"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentStart="true"
+        android:layout_margin="@dimen/fabMargin"
+        app:srcCompat="@drawable/arrow_left" />
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/main_FAB_right"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:clickable="true"
+        android:layout_alignParentBottom="true"
+        android:layout_alignParentEnd="true"
+        android:layout_margin="@dimen/fabMargin"
+        app:srcCompat="@drawable/arrow_right" />
+
+    <GridLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_centerHorizontal="true"
+        android:layout_centerVertical="true"
+        android:columnCount="5" >
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_00"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_01"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_02"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_10"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_11"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_12"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_20"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_21"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_22"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_30"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="0dp" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_31"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="0dp" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_32"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+    </GridLayout>
+</RelativeLayout>
