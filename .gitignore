@@ -2,6 +2,7 @@
 .gradle
 /local.properties
 /.idea/*
+/.kotlin/*
 /.idea/shelf/
 /.idea/caches
 /.idea/libraries
