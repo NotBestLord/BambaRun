@@ -61,19 +61,21 @@ class MainActivity : AppCompatActivity() {
         super.onSaveInstanceState(outState)
         Log.d(Constants.Logging.LIFECYCLE_TAG, "onSaveInstanceState")
         outState.putStringArrayList(
-            Constants.StateKeys.CURRENT_OBSTACLES,
-            ArrayList(gameManager.saveObstacles())
+            Constants.StateKeys.CURRENT_ENTITIES,
+            ArrayList(gameManager.saveEntities())
         )
+        outState.putLong(Constants.StateKeys.CURRENT_SCORE, gameManager.score)
         outState.putInt(Constants.StateKeys.CURRENT_POSITION, gameManager.x)
         outState.putInt(Constants.StateKeys.LIVES_LOST, gameManager.livesLost)
 
     }
 
     fun restoreInstanceState(savedInstanceState: Bundle) {
-        val obstacles = savedInstanceState
-            .getStringArrayList(Constants.StateKeys.CURRENT_OBSTACLES) ?: return
+        val entities = savedInstanceState
+            .getStringArrayList(Constants.StateKeys.CURRENT_ENTITIES) ?: return
         gameManager.restore(
-            obstacles = obstacles,
+            entities = entities,
+            score = savedInstanceState.getLong(Constants.StateKeys.CURRENT_SCORE),
             x = savedInstanceState.getInt(Constants.StateKeys.CURRENT_POSITION),
             livesLost = savedInstanceState.getInt (Constants.StateKeys.LIVES_LOST)
         )
@@ -138,12 +140,16 @@ class MainActivity : AppCompatActivity() {
             val x: Int = index % COLS
             val y: Int = index / COLS
             if (y == ROWS - 1 && x == gameManager.x) {
-                view.setImageResource(Constants.GameAssets.playerImage)
+                view.setImageResource(Constants.GameAssets.PLAYER_IMAGE)
                 view.visibility = View.VISIBLE
             }
             else {
-                view.setImageResource(Constants.GameAssets.obstacleImage)
-                view.visibility = if (gameManager.isObstacleAt(x, y))
+                if (gameManager.isObstacleAt(x, y))
+                    view.setImageResource(Constants.GameAssets.OBSTACLE_IMAGE)
+                else if (gameManager.isRewardAt(x, y))
+                    view.setImageResource(Constants.GameAssets.REWARD_IMAGE)
+
+                view.visibility = if (gameManager.isObstacleAt(x, y) || gameManager.isRewardAt(x, y))
                     View.VISIBLE
                 else
                     View.INVISIBLE
@@ -171,15 +177,33 @@ class MainActivity : AppCompatActivity() {
             findViewById(R.id.main_IMG_grid_00),
             findViewById(R.id.main_IMG_grid_01),
             findViewById(R.id.main_IMG_grid_02),
+            findViewById(R.id.main_IMG_grid_03),
+            findViewById(R.id.main_IMG_grid_04),
             findViewById(R.id.main_IMG_grid_10),
             findViewById(R.id.main_IMG_grid_11),
             findViewById(R.id.main_IMG_grid_12),
+            findViewById(R.id.main_IMG_grid_13),
+            findViewById(R.id.main_IMG_grid_14),
             findViewById(R.id.main_IMG_grid_20),
             findViewById(R.id.main_IMG_grid_21),
             findViewById(R.id.main_IMG_grid_22),
+            findViewById(R.id.main_IMG_grid_23),
+            findViewById(R.id.main_IMG_grid_24),
             findViewById(R.id.main_IMG_grid_30),
             findViewById(R.id.main_IMG_grid_31),
             findViewById(R.id.main_IMG_grid_32),
+            findViewById(R.id.main_IMG_grid_33),
+            findViewById(R.id.main_IMG_grid_34),
+            findViewById(R.id.main_IMG_grid_40),
+            findViewById(R.id.main_IMG_grid_41),
+            findViewById(R.id.main_IMG_grid_42),
+            findViewById(R.id.main_IMG_grid_43),
+            findViewById(R.id.main_IMG_grid_44),
+            findViewById(R.id.main_IMG_grid_50),
+            findViewById(R.id.main_IMG_grid_51),
+            findViewById(R.id.main_IMG_grid_52),
+            findViewById(R.id.main_IMG_grid_53),
+            findViewById(R.id.main_IMG_grid_54),
         )
     }
 }

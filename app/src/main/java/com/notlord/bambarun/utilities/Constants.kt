@@ -4,22 +4,29 @@ import com.notlord.bambarun.R
 
 object Constants {
     object GameLogic {
-        const val ROWS: Int = 4
-        const val COLS: Int = 3
-        const val OBSTACLE_CHANCE: Double = 0.66
+        const val ROWS: Int = 6
+        const val COLS: Int = 5
+        const val ENTITY_CHANCE: Double = 0.8
+        const val OBSTACLE_CHANCE: Double = 0.8
+        const val REWARD_SCORE: Long = 20L
         const val TICK_DELAY: Long = 1_000L
     }
     object GameAssets {
-        val obstacleImage: Int = R.drawable.cheetos
-        val playerImage: Int = R.drawable.bamba
+        val OBSTACLE_IMAGE: Int = R.drawable.cheetos
+        val REWARD_IMAGE: Int = R.drawable.bamba_bag
+        val PLAYER_IMAGE: Int = R.drawable.bamba
     }
     object Logging {
         const val LIFECYCLE_TAG: String = "Lifecycle"
         const val GAME_STATUS: String = "Game Status"
     }
+    object Files {
+        const val SHARED_PREFS_FILENAME: String = "bamba_run"
+    }
     object StateKeys {
         const val CURRENT_POSITION: String = "CURRENT_POSITION"
-        const val CURRENT_OBSTACLES: String = "CURRENT_OBSTACLES"
+        const val CURRENT_SCORE: String = "CURRENT_SCORE"
+        const val CURRENT_ENTITIES: String = "CURRENT_ENTITIES"
         const val LIVES_LOST: String = "LIVES_LOST"
     }
 }

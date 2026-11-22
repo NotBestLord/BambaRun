@@ -1,11 +1,13 @@
 package com.notlord.bambarun.logic
 
-import com.notlord.bambarun.utilities.Constants
-import com.notlord.bambarun.utilities.Constants.GameLogic.ROWS
+import com.notlord.bambarun.utilities.Constants.GameLogic
 import com.notlord.bambarun.utilities.Constants.GameLogic.COLS
+import com.notlord.bambarun.utilities.Constants.GameLogic.ROWS
 import kotlin.random.Random
 
 class GameManager(private val lives: Int = 3) {
+    var score: Long = 0L
+        private set
     var x: Int = 1
         private set
 
@@ -15,7 +17,7 @@ class GameManager(private val lives: Int = 3) {
     var livesLost: Int = 0
         private set
 
-    private var obstacles: MutableList<Obstacle> = mutableListOf()
+    private var entities: MutableList<Entity> = mutableListOf()
 
     fun move(direction: Int) {
         if (x <= 0 && direction == -1) return
@@ -23,47 +25,62 @@ class GameManager(private val lives: Int = 3) {
 
         x += direction
         if (isObstacleAt(x, ROWS - 1)) {
-            obstacles.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
+            entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
             livesLost++
             if (livesLost >= lives) isGameOver = true
         }
+        if (isRewardAt(x, ROWS - 1)) {
+            entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
+            score += GameLogic.REWARD_SCORE
+        }
     }
 
-    private fun addObstacle() {
-        obstacles.add(Obstacle(
+    private fun addEntity() {
+        entities.add(Entity(
             x = Random.nextInt(0, COLS),
             y = 0,
+            Math.random() < GameLogic.OBSTACLE_CHANCE
         ))
     }
 
     fun tick() {
-        obstacles.forEach { ob -> ob.y++ }
-        obstacles.removeIf { ob -> ob.y > ROWS - 1 }
+        entities.forEach { ob -> ob.y++ }
+        entities.removeIf { ob -> ob.y > ROWS - 1 }
         if (isObstacleAt(x, ROWS - 1)) {
-            obstacles.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
+            entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
             livesLost++
-            if (livesLost >= lives) isGameOver = true
+            if (livesLost >= lives) {
+                isGameOver = true
+                return
+            }
         }
-        if (Math.random() < Constants.GameLogic.OBSTACLE_CHANCE)
-            addObstacle()
+        score++
+        if (Math.random() < GameLogic.ENTITY_CHANCE)
+            addEntity()
     }
 
     fun reset() {
+        score = 0L
         isGameOver = false
         livesLost = 0
-        obstacles.clear()
+        entities.clear()
+    }
+
+    fun isRewardAt(x: Int, y: Int): Boolean {
+        return entities.find { ob -> ob.x == x && ob.y == y && !ob.isObstacle } != null
     }
 
     fun isObstacleAt(x: Int, y: Int): Boolean {
-        return obstacles.find { ob -> ob.x == x && ob.y == y } != null
+        return entities.find { ob -> ob.x == x && ob.y == y && ob.isObstacle } != null
     }
 
-    fun saveObstacles(): List<String> {
-        return obstacles.map { ob -> "${ob.x},${ob.y}" }.toList()
+    fun saveEntities(): List<String> {
+        return entities.map { ob -> "${ob.x},${ob.y},${if (ob.isObstacle) "T" else "F"}" }.toList()
     }
 
-    fun restore(obstacles: List<String>, x: Int, livesLost: Int) {
-        this.obstacles = obstacles.map { ob -> Obstacle(ob[0].digitToInt(), ob[2].digitToInt()) }.toMutableList()
+    fun restore(entities: List<String>, score: Long, x: Int, livesLost: Int) {
+        this.entities = entities.map { ob -> Entity(ob[0].digitToInt(), ob[2].digitToInt(), ob[4] == 'T') }.toMutableList()
+        this.score = score;
         this.x = x.coerceIn(0, COLS - 2)
         this.livesLost = livesLost.coerceIn(0, lives)
     }
