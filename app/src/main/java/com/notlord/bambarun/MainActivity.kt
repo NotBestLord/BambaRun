@@ -1,14 +1,10 @@
 package com.notlord.bambarun
 
 import android.os.Bundle
-import android.os.CombinedVibration
 import android.os.Handler
 import android.os.Looper
-import android.os.VibrationEffect
-import android.os.VibratorManager
 import android.util.Log
 import android.view.View
-import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatImageView
@@ -19,6 +15,8 @@ import com.notlord.bambarun.logic.GameManager
 import com.notlord.bambarun.utilities.Constants
 import com.notlord.bambarun.utilities.Constants.GameLogic.COLS
 import com.notlord.bambarun.utilities.Constants.GameLogic.ROWS
+import com.notlord.bambarun.utilities.ImageLoader
+import com.notlord.bambarun.utilities.SignalManager
 
 class MainActivity : AppCompatActivity() {
 
@@ -28,7 +26,6 @@ class MainActivity : AppCompatActivity() {
     private lateinit var main_IMG_hearts: Array<AppCompatImageView>
     private lateinit var main_IMG_grid : Array<AppCompatImageView>
 
-    private lateinit var vibrator: VibratorManager
     private val handler: Handler = Handler(Looper.getMainLooper())
 
     private val tickRunnable: Runnable = Runnable {
@@ -51,7 +48,6 @@ class MainActivity : AppCompatActivity() {
         Log.d(Constants.Logging.LIFECYCLE_TAG, "onCreate")
 
         findViews()
-        vibrator = getSystemService(VIBRATOR_MANAGER_SERVICE) as VibratorManager
         gameManager = GameManager(main_IMG_hearts.size)
         savedInstanceState?.let{ restoreInstanceState(it) }
         initViews()
@@ -131,8 +127,8 @@ class MainActivity : AppCompatActivity() {
     private fun refreshUI() {
         if (gameManager.isGameOver) { // Lose:
             Log.d(Constants.Logging.GAME_STATUS, "Game Over!")
-            vibrator.vibrate(CombinedVibration.createParallel(VibrationEffect.createOneShot(500L, VibrationEffect.DEFAULT_AMPLITUDE)))
-            Toast.makeText(this, R.string.toast_msg, Toast.LENGTH_SHORT).show()
+            SignalManager.getInstance().vibrate()
+            SignalManager.getInstance().toast("Bamba Baby is DEAD!", SignalManager.ToastLength.SHORT)
             gameManager.reset()
         }
         // grid:
@@ -140,14 +136,20 @@ class MainActivity : AppCompatActivity() {
             val x: Int = index % COLS
             val y: Int = index / COLS
             if (y == ROWS - 1 && x == gameManager.x) {
-                view.setImageResource(Constants.GameAssets.PLAYER_IMAGE)
+                ImageLoader.getInstance().loadImage(
+                    Constants.GameAssets.PLAYER_IMAGE, view
+                )
                 view.visibility = View.VISIBLE
             }
             else {
                 if (gameManager.isObstacleAt(x, y))
-                    view.setImageResource(Constants.GameAssets.OBSTACLE_IMAGE)
+                    ImageLoader.getInstance().loadImage(
+                        Constants.GameAssets.OBSTACLE_IMAGE, view
+                    )
                 else if (gameManager.isRewardAt(x, y))
-                    view.setImageResource(Constants.GameAssets.REWARD_IMAGE)
+                    ImageLoader.getInstance().loadImage(
+                        Constants.GameAssets.REWARD_IMAGE, view
+                    )
 
                 view.visibility = if (gameManager.isObstacleAt(x, y) || gameManager.isRewardAt(x, y))
                     View.VISIBLE

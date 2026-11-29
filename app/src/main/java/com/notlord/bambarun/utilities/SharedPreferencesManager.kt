@@ -1,4 +1,4 @@
-package com.notlord.bambarun.model
+package com.notlord.bambarun.utilities
 
 import android.content.Context
 import android.content.SharedPreferences

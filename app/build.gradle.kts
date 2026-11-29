@@ -43,4 +43,5 @@ dependencies {
     androidTestImplementation(libs.androidx.junit)
 
     implementation("com.google.code.gson:gson:2.15.0")
+    implementation("com.github.bumptech.glide:glide:5.0.10")
 }
