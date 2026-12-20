@@ -33,7 +33,6 @@ class GameManager(private val lives: Int = 3) {
 
         x += direction
         if (isObstacleAt(x, ROWS - 1)) {
-            Log.d(Constants.Logging.GAME_STATUS, "Hit Obstacle")
             entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
             livesLost++
             if (livesLost >= lives) isGameOver = true
@@ -41,7 +40,6 @@ class GameManager(private val lives: Int = 3) {
         if (isRewardAt(x, ROWS - 1)) {
             entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
             score += GameLogic.REWARD_SCORE
-            Log.d(Constants.Logging.GAME_STATUS, "Take Reward")
         }
     }
 
@@ -63,6 +61,10 @@ class GameManager(private val lives: Int = 3) {
                 isGameOver = true
                 return
             }
+        }
+        if (isRewardAt(x, ROWS - 1)) {
+            entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
+            score += GameLogic.REWARD_SCORE
         }
         score++
         if (Math.random() < GameLogic.ENTITY_CHANCE)
