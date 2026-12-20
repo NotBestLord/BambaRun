@@ -10,11 +10,15 @@ object Constants {
         const val OBSTACLE_CHANCE: Double = 0.8
         const val REWARD_SCORE: Long = 20L
         const val TICK_DELAY: Long = 1_000L
+        const val MIN_TILT_DEG: Int = 30
     }
     object GameAssets {
         val OBSTACLE_IMAGE: Int = R.drawable.cheetos
         val REWARD_IMAGE: Int = R.drawable.bamba_bag
         val PLAYER_IMAGE: Int = R.drawable.bamba
+    }
+    object Intent {
+        const val CONTROLLER: String = "Controller"
     }
     object Logging {
         const val LIFECYCLE_TAG: String = "Lifecycle"

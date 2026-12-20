@@ -1,5 +1,8 @@
 package com.notlord.bambarun
 
+import android.content.Context
+import android.hardware.Sensor
+import android.hardware.SensorManager
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -15,8 +18,10 @@ import com.notlord.bambarun.logic.GameManager
 import com.notlord.bambarun.utilities.Constants
 import com.notlord.bambarun.utilities.Constants.GameLogic.COLS
 import com.notlord.bambarun.utilities.Constants.GameLogic.ROWS
+import com.notlord.bambarun.utilities.Constants.Intent.CONTROLLER
 import com.notlord.bambarun.utilities.ImageLoader
 import com.notlord.bambarun.utilities.SignalManager
+import com.notlord.bambarun.utilities.TiltManager
 
 class MainActivity : AppCompatActivity() {
 
@@ -25,6 +30,9 @@ class MainActivity : AppCompatActivity() {
     private lateinit var main_FAB_right: FloatingActionButton
     private lateinit var main_IMG_hearts: Array<AppCompatImageView>
     private lateinit var main_IMG_grid : Array<AppCompatImageView>
+
+    private val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
+    private val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
 
     private val handler: Handler = Handler(Looper.getMainLooper())
 
@@ -36,6 +44,8 @@ class MainActivity : AppCompatActivity() {
             handler.postDelayed(tickRunnable, Constants.GameLogic.TICK_DELAY)
     }
 
+    private var isTiltControlled: Boolean = false
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -46,6 +56,8 @@ class MainActivity : AppCompatActivity() {
             insets
         }
         Log.d(Constants.Logging.LIFECYCLE_TAG, "onCreate")
+
+        isTiltControlled = intent.getBooleanExtra(CONTROLLER, false)
 
         findViews()
         gameManager = GameManager(main_IMG_hearts.size)
@@ -81,12 +93,14 @@ class MainActivity : AppCompatActivity() {
         super.onStart()
         Log.d(Constants.Logging.LIFECYCLE_TAG, "onStart")
         startTicking()
+        TiltManager.getInstance().calibrate()
     }
 
     override fun onResume() {
         super.onResume()
         Log.d(Constants.Logging.LIFECYCLE_TAG, "onResume")
         startTicking()
+        TiltManager.getInstance().calibrate()
     }
 
     override fun onPause() {

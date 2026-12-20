@@ -6,4 +6,5 @@
     <dimen name="laneHMargin">16dp</dimen>
     <dimen name="laneVMargin">80dp</dimen>
     <dimen name="fabMargin">32dp</dimen>
+    <dimen name="menu_margin">16dp</dimen>
 </resources>

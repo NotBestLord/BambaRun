@@ -1,4 +1,7 @@
 <resources>
     <string name="app_name">BambaRun</string>
     <string name="toast_msg">Bamba Baby is DEAD!</string>
+    <string name="menu_start_game">Start Game</string>
+    <string name="menu_start_game_tilt">Start Game Tilt</string>
+    <string name="menu_view_high_scores">View High Scores</string>
 </resources>
