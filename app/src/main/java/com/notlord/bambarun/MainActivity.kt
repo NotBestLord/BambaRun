@@ -73,11 +73,12 @@ class MainActivity : AppCompatActivity() {
 
         isTiltControlled = intent.getBooleanExtra(CONTROLLER, false)
 
+        findViews()
+        
+        gameManager = GameManager(main_IMG_hearts.size)
         if (intent.getBooleanExtra(Constants.Intent.FAST, false))
             gameManager.speed = Constants.GameLogic.MIN_TICK_DELAY
 
-        findViews()
-        gameManager = GameManager(main_IMG_hearts.size)
         savedInstanceState?.let{ restoreInstanceState(it) }
         initViews()
     }
