@@ -6,13 +6,15 @@ import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import com.google.android.material.button.MaterialButton
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.notlord.bambarun.utilities.Constants
 
 class MainMenuActivity : AppCompatActivity() {
-    private lateinit var menu_BTN_start_game: FloatingActionButton
-    private lateinit var menu_BTN_start_game_tilt: FloatingActionButton
-    private lateinit var menu_BTN_scores: FloatingActionButton
+    private lateinit var menu_BTN_start_game: MaterialButton
+    private lateinit var menu_BTN_start_game_fast: MaterialButton
+    private lateinit var menu_BTN_start_game_tilt: MaterialButton
+    private lateinit var menu_BTN_scores: MaterialButton
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -32,6 +34,12 @@ class MainMenuActivity : AppCompatActivity() {
             val playIntent = Intent(this, MainActivity::class.java)
             startActivity(playIntent)
         }
+        menu_BTN_start_game_fast.setOnClickListener {
+            val playIntent = Intent(this, MainActivity::class.java).apply {
+                putExtra(Constants.Intent.FAST, true)
+            }
+            startActivity(playIntent)
+        }
         menu_BTN_start_game_tilt.setOnClickListener {
             val playIntent = Intent(this, MainActivity::class.java).apply {
                 putExtra(Constants.Intent.CONTROLLER, true)
@@ -43,6 +51,7 @@ class MainMenuActivity : AppCompatActivity() {
 
     private fun findViews() {
         menu_BTN_start_game = findViewById(R.id.menu_BTN_start_game)
+        menu_BTN_start_game_fast = findViewById(R.id.menu_BTN_start_game_fast)
         menu_BTN_start_game_tilt = findViewById(R.id.menu_BTN_start_game_tilt)
         menu_BTN_scores = findViewById(R.id.menu_BTN_scores)
     }

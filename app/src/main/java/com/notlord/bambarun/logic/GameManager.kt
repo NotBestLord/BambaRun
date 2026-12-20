@@ -1,11 +1,19 @@
 package com.notlord.bambarun.logic
 
+import android.util.Log
+import com.notlord.bambarun.utilities.Constants
 import com.notlord.bambarun.utilities.Constants.GameLogic
 import com.notlord.bambarun.utilities.Constants.GameLogic.COLS
+import com.notlord.bambarun.utilities.Constants.GameLogic.TICK_DELAY
+import com.notlord.bambarun.utilities.Constants.GameLogic.MIN_TICK_DELAY
 import com.notlord.bambarun.utilities.Constants.GameLogic.ROWS
 import kotlin.random.Random
 
 class GameManager(private val lives: Int = 3) {
+    var speed: Long = TICK_DELAY
+        set(value) {
+            field = Math.clamp(value, MIN_TICK_DELAY, TICK_DELAY)
+        }
     var score: Long = 0L
         private set
     var x: Int = 1
@@ -25,6 +33,7 @@ class GameManager(private val lives: Int = 3) {
 
         x += direction
         if (isObstacleAt(x, ROWS - 1)) {
+            Log.d(Constants.Logging.GAME_STATUS, "Hit Obstacle")
             entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
             livesLost++
             if (livesLost >= lives) isGameOver = true
@@ -32,6 +41,7 @@ class GameManager(private val lives: Int = 3) {
         if (isRewardAt(x, ROWS - 1)) {
             entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
             score += GameLogic.REWARD_SCORE
+            Log.d(Constants.Logging.GAME_STATUS, "Take Reward")
         }
     }
 
@@ -78,9 +88,10 @@ class GameManager(private val lives: Int = 3) {
         return entities.map { ob -> "${ob.x},${ob.y},${if (ob.isObstacle) "T" else "F"}" }.toList()
     }
 
-    fun restore(entities: List<String>, score: Long, x: Int, livesLost: Int) {
+    fun restore(entities: List<String>, score: Long, speed: Long, x: Int, livesLost: Int) {
         this.entities = entities.map { ob -> Entity(ob[0].digitToInt(), ob[2].digitToInt(), ob[4] == 'T') }.toMutableList()
-        this.score = score;
+        this.score = score
+        this.speed = speed
         this.x = x.coerceIn(0, COLS - 2)
         this.livesLost = livesLost.coerceIn(0, lives)
     }

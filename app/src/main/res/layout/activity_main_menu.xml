@@ -19,6 +19,12 @@
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/menu_margin"
             android:text="@string/menu_start_game" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/menu_BTN_start_game_fast"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_margin="@dimen/menu_margin"
+            android:text="@string/menu_start_fast_game" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/menu_BTN_start_game_tilt"

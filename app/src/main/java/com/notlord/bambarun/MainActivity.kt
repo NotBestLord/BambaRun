@@ -31,17 +31,31 @@ class MainActivity : AppCompatActivity() {
     private lateinit var main_IMG_hearts: Array<AppCompatImageView>
     private lateinit var main_IMG_grid : Array<AppCompatImageView>
 
-    private val sensorManager = getSystemService(Context.SENSOR_SERVICE) as SensorManager
-    private val sensor: Sensor? = sensorManager.getDefaultSensor(Sensor.TYPE_ROTATION_VECTOR)
-
     private val handler: Handler = Handler(Looper.getMainLooper())
 
     private val tickRunnable: Runnable = Runnable {
-        Log.d(Constants.Logging.GAME_STATUS, "Game Ticked!")
+        Log.d(Constants.Logging.GAME_STATUS, "Game Tick!")
         gameManager.tick()
         refreshUI()
         if (!gameManager.isGameOver)
-            handler.postDelayed(tickRunnable, Constants.GameLogic.TICK_DELAY)
+            handler.postDelayed(tickRunnable, gameManager.speed)
+    }
+
+    private val tiltTickRunnable: Runnable = Runnable {
+        Log.d(Constants.Logging.GAME_STATUS, "Tilt Tick!")
+        if (isTiltControlled) {
+            if (TiltManager.getInstance().isTiltedLeft())
+                gameManager.move(-1)
+            if (TiltManager.getInstance().isTiltedRight())
+                gameManager.move(1)
+            if (TiltManager.getInstance().isTiltedForward())
+                gameManager.speed -= 20
+            if (TiltManager.getInstance().isTiltedBackward())
+                gameManager.speed += 20
+        }
+        refreshUI()
+        if (!gameManager.isGameOver && isTiltControlled)
+            handler.postDelayed(tiltTickRunnable, Constants.GameLogic.TILT_DELAY)
     }
 
     private var isTiltControlled: Boolean = false
@@ -59,6 +73,9 @@ class MainActivity : AppCompatActivity() {
 
         isTiltControlled = intent.getBooleanExtra(CONTROLLER, false)
 
+        if (intent.getBooleanExtra(Constants.Intent.FAST, false))
+            gameManager.speed = Constants.GameLogic.MIN_TICK_DELAY
+
         findViews()
         gameManager = GameManager(main_IMG_hearts.size)
         savedInstanceState?.let{ restoreInstanceState(it) }
@@ -72,10 +89,11 @@ class MainActivity : AppCompatActivity() {
             Constants.StateKeys.CURRENT_ENTITIES,
             ArrayList(gameManager.saveEntities())
         )
-        outState.putLong(Constants.StateKeys.CURRENT_SCORE, gameManager.score)
+        outState.putLong(Constants.StateKeys.CURRENT_SPEED, gameManager.score)
+        outState.putLong(Constants.StateKeys.CURRENT_SCORE, gameManager.speed)
         outState.putInt(Constants.StateKeys.CURRENT_POSITION, gameManager.x)
         outState.putInt(Constants.StateKeys.LIVES_LOST, gameManager.livesLost)
-
+        outState.putBoolean(Constants.StateKeys.TILT_CONTROLLED, isTiltControlled)
     }
 
     fun restoreInstanceState(savedInstanceState: Bundle) {
@@ -84,9 +102,11 @@ class MainActivity : AppCompatActivity() {
         gameManager.restore(
             entities = entities,
             score = savedInstanceState.getLong(Constants.StateKeys.CURRENT_SCORE),
+            speed = savedInstanceState.getLong(Constants.StateKeys.CURRENT_SPEED),
             x = savedInstanceState.getInt(Constants.StateKeys.CURRENT_POSITION),
             livesLost = savedInstanceState.getInt (Constants.StateKeys.LIVES_LOST)
         )
+        isTiltControlled = savedInstanceState.getBoolean(Constants.StateKeys.TILT_CONTROLLED)
     }
 
     override fun onStart() {
@@ -121,14 +141,24 @@ class MainActivity : AppCompatActivity() {
 
     private fun startTicking() {
         handler.removeCallbacks(tickRunnable)
-        handler.postDelayed(tickRunnable, Constants.GameLogic.TICK_DELAY)
+        handler.removeCallbacks(tiltTickRunnable)
+        handler.postDelayed(tickRunnable, gameManager.speed)
+        if (isTiltControlled)
+            handler.postDelayed(tiltTickRunnable, Constants.GameLogic.TILT_DELAY)
     }
     private fun stopTicking() {
         handler.removeCallbacks(tickRunnable)
+        handler.removeCallbacks(tiltTickRunnable)
     }
     private fun initViews() {
-        main_FAB_left.setOnClickListener { move(-1) }
-        main_FAB_right.setOnClickListener { move(1) }
+        if (isTiltControlled) {
+            main_FAB_left.hide()
+            main_FAB_right.hide()
+        }
+        else {
+            main_FAB_left.setOnClickListener { move(-1) }
+            main_FAB_right.setOnClickListener { move(1) }
+        }
         refreshUI()
     }
 
