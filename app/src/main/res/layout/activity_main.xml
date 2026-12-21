@@ -73,7 +73,7 @@
         android:layout_height="wrap_content"
         android:layout_centerHorizontal="true"
         android:layout_centerVertical="true"
-        android:columnCount="5" >
+        android:columnCount="9" >
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/main_IMG_grid_00"
@@ -97,6 +97,26 @@
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/main_IMG_grid_02"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_03"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_04"
             android:layout_width="@dimen/obstacleSize"
             android:layout_height="@dimen/obstacleSize"
             app:srcCompat="@drawable/heart" />
@@ -127,6 +147,26 @@
             android:layout_height="@dimen/obstacleSize"
             app:srcCompat="@drawable/heart" />
 
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_13"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_14"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/main_IMG_grid_20"
             android:layout_width="@dimen/obstacleSize"
@@ -153,6 +193,26 @@
             android:layout_height="@dimen/obstacleSize"
             app:srcCompat="@drawable/heart" />
 
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_23"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_24"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/main_IMG_grid_30"
             android:layout_width="@dimen/obstacleSize"
@@ -161,7 +221,7 @@
 
         <View
             android:layout_width="@dimen/laneHMargin"
-            android:layout_height="0dp" />
+            android:layout_height="@dimen/laneVMargin" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/main_IMG_grid_31"
@@ -171,10 +231,122 @@
 
         <View
             android:layout_width="@dimen/laneHMargin"
-            android:layout_height="0dp" />
+            android:layout_height="@dimen/laneVMargin" />
 
         <androidx.appcompat.widget.AppCompatImageView
             android:id="@+id/main_IMG_grid_32"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_33"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_34"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_40"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_41"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_42"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_43"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_44"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_50"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_51"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_52"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_53"
+            android:layout_width="@dimen/obstacleSize"
+            android:layout_height="@dimen/obstacleSize"
+            app:srcCompat="@drawable/heart" />
+
+        <View
+            android:layout_width="@dimen/laneHMargin"
+            android:layout_height="@dimen/laneVMargin" />
+
+        <androidx.appcompat.widget.AppCompatImageView
+            android:id="@+id/main_IMG_grid_54"
             android:layout_width="@dimen/obstacleSize"
             android:layout_height="@dimen/obstacleSize"
             app:srcCompat="@drawable/heart" />
