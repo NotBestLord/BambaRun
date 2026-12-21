@@ -43,55 +43,15 @@ class SignalManager private constructor(context: Context) {
     }
 
     fun vibrate() {
-        val vibrator: Vibrator =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                val vibratorManager = context.getSystemService(
-                    Context.VIBRATOR_MANAGER_SERVICE
-                ) as VibratorManager
-                vibratorManager.defaultVibrator
-            } else {
-                @Suppress("DEPRECATION")
-                context.getSystemService(
-                    Context.VIBRATOR_SERVICE
-                ) as Vibrator
-            }
-
-        val SOSPattern = longArrayOf(
-            0,
-            200,
-            100,
-            200,
-            100,
-            200,
-            300,
-            500,
-            100,
-            500,
-            100,
-            500,
-            300,
-            200,
-            100,
-            200,
-            100,
-            200
+        val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            (context.getSystemService(Context.VIBRATOR_MANAGER_SERVICE) as VibratorManager)
+                .defaultVibrator
+        } else {
+            @Suppress("DEPRECATION")
+            context.getSystemService(Context.VIBRATOR_SERVICE) as Vibrator
+        }
+        vibrator.vibrate(
+            VibrationEffect.createOneShot(500, VibrationEffect.DEFAULT_AMPLITUDE)
         )
-
-        val waveFormVibrationEffect =
-            VibrationEffect
-                .createWaveform(
-                    SOSPattern,
-                    -1
-                )
-
-        val oneShotVibrationEffect =
-            VibrationEffect
-                .createOneShot(
-                    500,
-                    VibrationEffect.DEFAULT_AMPLITUDE
-                )
-
-        vibrator.vibrate(waveFormVibrationEffect)
-//        vibrator.vibrate(oneShotVibrationEffect)
     }
 }

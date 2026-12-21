@@ -3,6 +3,9 @@
     <string name="toast_msg">Bamba Baby is DEAD!</string>
     <string name="menu_start_game">Start Game</string>
     <string name="menu_start_game_tilt">Start Tilt Game</string>
-    <string name="menu_view_high_scores">View High Scores</string>
+    <string name="menu_view_high_scores">View Leaderboard</string>
     <string name="menu_start_fast_game">Start Fast Game</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="leader_board_go_back">Main Menu</string>
 </resources>

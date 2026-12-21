@@ -1,8 +1,10 @@
 package com.notlord.bambarun
 
 import android.content.Context
+import android.content.Intent
 import android.hardware.Sensor
 import android.hardware.SensorManager
+import android.media.MediaPlayer
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -13,14 +15,19 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
+import androidx.core.view.isVisible
 import com.google.android.material.floatingactionbutton.FloatingActionButton
 import com.notlord.bambarun.logic.GameManager
+import com.notlord.bambarun.model.Score
+import com.notlord.bambarun.model.ScoreRepository
 import com.notlord.bambarun.utilities.Constants
 import com.notlord.bambarun.utilities.Constants.GameLogic.COLS
 import com.notlord.bambarun.utilities.Constants.GameLogic.ROWS
 import com.notlord.bambarun.utilities.Constants.Intent.CONTROLLER
 import com.notlord.bambarun.utilities.ImageLoader
+import com.notlord.bambarun.utilities.LocationProvider
 import com.notlord.bambarun.utilities.SignalManager
+import com.notlord.bambarun.utilities.SoundPlayer
 import com.notlord.bambarun.utilities.TiltManager
 
 class MainActivity : AppCompatActivity() {
@@ -31,11 +38,19 @@ class MainActivity : AppCompatActivity() {
     private lateinit var main_IMG_hearts: Array<AppCompatImageView>
     private lateinit var main_IMG_grid : Array<AppCompatImageView>
 
+    private lateinit var scoreRepository: ScoreRepository
+    private lateinit var locationProvider: LocationProvider
+    private lateinit var soundPlayer: SoundPlayer
     private val handler: Handler = Handler(Looper.getMainLooper())
 
     private val tickRunnable: Runnable = Runnable {
         Log.d(Constants.Logging.GAME_STATUS, "Game Tick!")
-        gameManager.tick()
+        when (gameManager.tick()) {
+            GameManager.TickResult.CRASH -> {
+                soundPlayer.playCrash()
+            }
+            else -> {}
+        }
         refreshUI()
         if (!gameManager.isGameOver)
             handler.postDelayed(tickRunnable, gameManager.speed)
@@ -45,9 +60,9 @@ class MainActivity : AppCompatActivity() {
         Log.d(Constants.Logging.GAME_STATUS, "Tilt Tick!")
         if (isTiltControlled) {
             if (TiltManager.getInstance().isTiltedLeft())
-                gameManager.move(-1)
+                moveCharacter(-1)
             if (TiltManager.getInstance().isTiltedRight())
-                gameManager.move(1)
+                moveCharacter(1)
             if (TiltManager.getInstance().isTiltedForward())
                 gameManager.speed -= 20
             if (TiltManager.getInstance().isTiltedBackward())
@@ -71,10 +86,14 @@ class MainActivity : AppCompatActivity() {
         }
         Log.d(Constants.Logging.LIFECYCLE_TAG, "onCreate")
 
+        scoreRepository = ScoreRepository(this)
+        locationProvider = LocationProvider(this)
+        soundPlayer = SoundPlayer(this)
+
         isTiltControlled = intent.getBooleanExtra(CONTROLLER, false)
 
         findViews()
-        
+
         gameManager = GameManager(main_IMG_hearts.size)
         if (intent.getBooleanExtra(Constants.Intent.FAST, false))
             gameManager.speed = Constants.GameLogic.MIN_TICK_DELAY
@@ -137,6 +156,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        soundPlayer.release()
         Log.d(Constants.Logging.LIFECYCLE_TAG, "onDestroy")
     }
 
@@ -151,6 +171,16 @@ class MainActivity : AppCompatActivity() {
         handler.removeCallbacks(tickRunnable)
         handler.removeCallbacks(tiltTickRunnable)
     }
+
+    fun moveCharacter(dir: Int) {
+        when (gameManager.move(dir)) {
+            GameManager.TickResult.CRASH -> {
+                soundPlayer.playCrash()
+            }
+            else -> {}
+        }
+    }
+
     private fun initViews() {
         if (isTiltControlled) {
             main_FAB_left.hide()
@@ -165,16 +195,30 @@ class MainActivity : AppCompatActivity() {
 
     private fun move(direction: Int) {
         if (gameManager.isGameOver) return
-        gameManager.move(direction)
+        moveCharacter(direction)
         refreshUI()
     }
 
     private fun refreshUI() {
         if (gameManager.isGameOver) { // Lose:
             Log.d(Constants.Logging.GAME_STATUS, "Game Over!")
+            main_IMG_hearts.forEach { heart -> heart.isVisible = false }
             SignalManager.getInstance().vibrate()
             SignalManager.getInstance().toast("Bamba Baby is DEAD!", SignalManager.ToastLength.SHORT)
-            gameManager.reset()
+            soundPlayer.playCrash()
+            locationProvider.getLocation { location ->
+                val record = Score(
+                    name = "Me",
+                    score = gameManager.score,
+                    timestamp = System.currentTimeMillis(),
+                    lat = location?.latitude,
+                    lng = location?.longitude
+                )
+                scoreRepository.add(record)
+                startActivity(Intent(this, LeaderboardActivity::class.java))
+                finish()
+            }
+            return
         }
         // grid:
         main_IMG_grid.forEachIndexed { index, view ->

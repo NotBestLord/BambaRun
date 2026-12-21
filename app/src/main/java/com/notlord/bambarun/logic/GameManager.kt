@@ -10,6 +10,14 @@ import com.notlord.bambarun.utilities.Constants.GameLogic.ROWS
 import kotlin.random.Random
 
 class GameManager(private val lives: Int = 3) {
+
+    enum class TickResult {
+        OK,
+        CRASH,
+        REWARD,
+        END,
+    }
+
     var speed: Long = TICK_DELAY
         set(value) {
             field = Math.clamp(value, MIN_TICK_DELAY, TICK_DELAY)
@@ -27,20 +35,27 @@ class GameManager(private val lives: Int = 3) {
 
     private var entities: MutableList<Entity> = mutableListOf()
 
-    fun move(direction: Int) {
-        if (x <= 0 && direction == -1) return
-        if (x >= COLS - 1 && direction == 1) return
+    fun move(direction: Int): TickResult {
+        if (x <= 0 && direction == -1) return TickResult.OK
+        if (x >= COLS - 1 && direction == 1) return TickResult.OK
 
+        var result: TickResult = TickResult.OK
         x += direction
         if (isObstacleAt(x, ROWS - 1)) {
             entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
             livesLost++
-            if (livesLost >= lives) isGameOver = true
+            result = TickResult.CRASH
+            if (livesLost >= lives) {
+                isGameOver = true
+                result = TickResult.END
+            }
         }
         if (isRewardAt(x, ROWS - 1)) {
             entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
             score += GameLogic.REWARD_SCORE
+            result = TickResult.REWARD
         }
+        return result
     }
 
     private fun addEntity() {
@@ -51,24 +66,28 @@ class GameManager(private val lives: Int = 3) {
         ))
     }
 
-    fun tick() {
+    fun tick(): TickResult {
+        var result: TickResult = TickResult.OK
         entities.forEach { ob -> ob.y++ }
         entities.removeIf { ob -> ob.y > ROWS - 1 }
         if (isObstacleAt(x, ROWS - 1)) {
             entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
             livesLost++
+            result = TickResult.CRASH
             if (livesLost >= lives) {
                 isGameOver = true
-                return
+                return TickResult.END
             }
         }
         if (isRewardAt(x, ROWS - 1)) {
             entities.removeIf { ob -> ob.x == x && ob.y == ROWS - 1 }
             score += GameLogic.REWARD_SCORE
+            result = TickResult.REWARD
         }
         score++
         if (Math.random() < GameLogic.ENTITY_CHANCE)
             addEntity()
+        return result
     }
 
     fun reset() {

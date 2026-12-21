@@ -2,4 +2,6 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+    <color name="main_menu_buttons">#9575CD</color>
+    <color name="leaderboard_buttons">#43A047</color>
 </resources>
